@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Noto Serif TC', 'Noto Serif SC', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #0b0d11;
+    color: #eae6df;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes jumpscareShake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-14px, 10px) rotate(-2.5deg); }
+  30% { transform: translate(16px, -12px) rotate(2.5deg); }
+  45% { transform: translate(-12px, -8px) rotate(-1.8deg); }
+  60% { transform: translate(12px, 14px) rotate(2deg); }
+  75% { transform: translate(-8px, 6px) rotate(-1deg); }
+  90% { transform: translate(6px, -5px) rotate(1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes jumpscareLunge {
+  0% { transform: scale(0.42); opacity: 0.15; filter: contrast(180%) brightness(1.6); }
+  22% { transform: scale(1.16); opacity: 1; filter: contrast(140%) brightness(1.15); }
+  45% { transform: scale(1.06); opacity: 0.92; filter: contrast(165%) brightness(0.95); }
+  70% { transform: scale(1.18); opacity: 1; filter: contrast(150%) brightness(1.05); }
+  100% { transform: scale(1.08); opacity: 0; filter: contrast(120%) brightness(0.7); }
+}
+
+@keyframes horrorFlicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.96; }
+  50% { opacity: 0.72; }
+  52% { opacity: 0.98; }
+  82% { opacity: 0.85; }
+  84% { opacity: 1; }
+}
+
+.animate-jumpscare-shake {
+  animation: jumpscareShake 0.24s infinite linear;
+}
+
+.animate-jumpscare-lunge {
+  animation: jumpscareLunge 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-horror-flicker {
+  animation: horrorFlicker 4.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

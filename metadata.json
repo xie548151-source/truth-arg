@@ -1,0 +1,6 @@
+{
+  "name": "迴聲零號檔案 · 大屯深層聲學觀測站",
+  "description": "一款結合檔案解密、聲學頻譜分析、電力路由與終端檢索的沉浸式網頁實境解謎遊戲（ARG）。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
